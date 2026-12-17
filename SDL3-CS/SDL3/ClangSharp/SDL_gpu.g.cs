@@ -291,6 +291,7 @@ namespace SDL
         SDL_GPU_VERTEXELEMENTFORMAT_USHORT4_NORM,
         SDL_GPU_VERTEXELEMENTFORMAT_HALF2,
         SDL_GPU_VERTEXELEMENTFORMAT_HALF4,
+        SDL_GPU_VERTEXELEMENTFORMAT_R10G10B10A2_UNORM,
     }
 
     public enum SDL_GPUVertexInputRate
@@ -391,6 +392,12 @@ namespace SDL
         SDL_GPU_SAMPLERADDRESSMODE_CLAMP_TO_EDGE,
     }
 
+    public enum SDL_GPUOcclusionQueryType
+    {
+        SDL_GPU_OCCLUSION_QUERY_BINARY,
+        SDL_GPU_OCCLUSION_QUERY_PRECISE,
+    }
+
     public enum SDL_GPUPresentMode
     {
         SDL_GPU_PRESENTMODE_VSYNC,
@@ -424,6 +431,20 @@ namespace SDL
     public unsafe partial struct SDL_GPUTextureTransferInfo
     {
         public SDL_GPUTransferBuffer* transfer_buffer;
+
+        [NativeTypeName("Uint32")]
+        public uint offset;
+
+        [NativeTypeName("Uint32")]
+        public uint pixels_per_row;
+
+        [NativeTypeName("Uint32")]
+        public uint rows_per_layer;
+    }
+
+    public unsafe partial struct SDL_GPUTextureCopyInfo
+    {
+        public SDL_GPUBuffer* buffer;
 
         [NativeTypeName("Uint32")]
         public uint offset;
@@ -731,6 +752,45 @@ namespace SDL
         public SDL_PropertiesID props;
     }
 
+    public unsafe partial struct SDL_GPUShaderCreateInfo2
+    {
+        [NativeTypeName("size_t")]
+        public nuint code_size;
+
+        [NativeTypeName("const Uint8 *")]
+        public byte* code;
+
+        [NativeTypeName("const char *")]
+        public byte* entrypoint;
+
+        public SDL_GPUShaderFormat format;
+
+        public SDL_GPUShaderStage stage;
+
+        [NativeTypeName("Uint32")]
+        public uint num_samplers;
+
+        [NativeTypeName("Uint32")]
+        public uint num_readonly_storage_textures;
+
+        [NativeTypeName("Uint32")]
+        public uint num_readonly_storage_buffers;
+
+        [NativeTypeName("Uint32")]
+        public uint num_readwrite_storage_textures;
+
+        [NativeTypeName("Uint32")]
+        public uint num_readwrite_storage_buffers;
+
+        [NativeTypeName("Uint32")]
+        public uint num_uniform_buffers;
+
+        [NativeTypeName("const char *")]
+        public byte* debug_name;
+
+        public SDL_PropertiesID props;
+    }
+
     public partial struct SDL_GPUTextureCreateInfo
     {
         public SDL_GPUTextureType type;
@@ -1014,6 +1074,33 @@ namespace SDL
         public byte layer;
     }
 
+    public unsafe partial struct SDL_GPUDepthStencilTargetInfo2
+    {
+        public SDL_GPUTexture* texture;
+
+        public float clear_depth;
+
+        public SDL_GPULoadOp load_op;
+
+        public SDL_GPUStoreOp store_op;
+
+        public SDL_GPULoadOp stencil_load_op;
+
+        public SDL_GPUStoreOp stencil_store_op;
+
+        [NativeTypeName("bool")]
+        public SDLBool cycle;
+
+        [NativeTypeName("Uint8")]
+        public byte clear_stencil;
+
+        [NativeTypeName("Uint8")]
+        public byte mip_level;
+
+        [NativeTypeName("Uint32")]
+        public uint layer;
+    }
+
     public partial struct SDL_GPUBlitInfo
     {
         public SDL_GPUBlitRegion source;
@@ -1096,6 +1183,88 @@ namespace SDL
         public byte padding3;
     }
 
+    public unsafe partial struct SDL_GPUTimestampInfo
+    {
+        public SDL_GPUBuffer* timestamp_buffer;
+
+        [NativeTypeName("Uint32")]
+        public uint pass_start_timestamp_offset;
+
+        [NativeTypeName("Uint32")]
+        public uint pass_end_timestamp_offset;
+    }
+
+    public unsafe partial struct SDL_GPURenderPassInfo
+    {
+        [NativeTypeName("const SDL_GPUColorTargetInfo *")]
+        public SDL_GPUColorTargetInfo* color_target_infos;
+
+        [NativeTypeName("Uint32")]
+        public uint num_color_targets;
+
+        [NativeTypeName("const SDL_GPUDepthStencilTargetInfo2 *")]
+        public SDL_GPUDepthStencilTargetInfo2* depth_stencil_target_info;
+
+        [NativeTypeName("const SDL_GPUStorageTextureReadWriteBinding *")]
+        public SDL_GPUStorageTextureReadWriteBinding* readwrite_vertex_storage_texture_bindings;
+
+        [NativeTypeName("Uint32")]
+        public uint num_readwrite_vertex_storage_texture_bindings;
+
+        [NativeTypeName("const SDL_GPUStorageBufferReadWriteBinding *")]
+        public SDL_GPUStorageBufferReadWriteBinding* readwrite_vertex_storage_buffer_bindings;
+
+        [NativeTypeName("Uint32")]
+        public uint num_readwrite_vertex_storage_buffer_bindings;
+
+        [NativeTypeName("const SDL_GPUStorageTextureReadWriteBinding *")]
+        public SDL_GPUStorageTextureReadWriteBinding* readwrite_fragment_storage_texture_bindings;
+
+        [NativeTypeName("Uint32")]
+        public uint num_readwrite_fragment_storage_texture_bindings;
+
+        [NativeTypeName("const SDL_GPUStorageBufferReadWriteBinding *")]
+        public SDL_GPUStorageBufferReadWriteBinding* readwrite_fragment_storage_buffer_bindings;
+
+        [NativeTypeName("Uint32")]
+        public uint num_readwrite_fragment_storage_buffer_bindings;
+
+        public SDL_GPUBuffer* occlusion_buffer;
+
+        [NativeTypeName("const SDL_GPUTimestampInfo *")]
+        public SDL_GPUTimestampInfo* timestamp_info;
+
+        public SDL_PropertiesID props;
+    }
+
+    public unsafe partial struct SDL_GPUComputePassInfo
+    {
+        [NativeTypeName("const SDL_GPUStorageTextureReadWriteBinding *")]
+        public SDL_GPUStorageTextureReadWriteBinding* readwrite_storage_texture_bindings;
+
+        [NativeTypeName("Uint32")]
+        public uint num_readwrite_storage_texture_bindings;
+
+        [NativeTypeName("const SDL_GPUStorageBufferReadWriteBinding *")]
+        public SDL_GPUStorageBufferReadWriteBinding* readwrite_storage_buffer_bindings;
+
+        [NativeTypeName("Uint32")]
+        public uint num_readwrite_storage_buffer_bindings;
+
+        [NativeTypeName("const SDL_GPUTimestampInfo *")]
+        public SDL_GPUTimestampInfo* timestamp_info;
+
+        public SDL_PropertiesID props;
+    }
+
+    public unsafe partial struct SDL_GPUCopyPassInfo
+    {
+        [NativeTypeName("const SDL_GPUTimestampInfo *")]
+        public SDL_GPUTimestampInfo* timestamp_info;
+
+        public SDL_PropertiesID props;
+    }
+
     public unsafe partial struct SDL_GPUVulkanOptions
     {
         [NativeTypeName("Uint32")]
@@ -1169,6 +1338,9 @@ namespace SDL
         public static extern SDL_GPUShader* SDL_CreateGPUShader(SDL_GPUDevice* device, [NativeTypeName("const SDL_GPUShaderCreateInfo *")] SDL_GPUShaderCreateInfo* createinfo);
 
         [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        public static extern SDL_GPUShader* SDL_CreateGPUShader2(SDL_GPUDevice* device, [NativeTypeName("const SDL_GPUShaderCreateInfo2 *")] SDL_GPUShaderCreateInfo2* createinfo);
+
+        [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         public static extern SDL_GPUTexture* SDL_CreateGPUTexture(SDL_GPUDevice* device, [NativeTypeName("const SDL_GPUTextureCreateInfo *")] SDL_GPUTextureCreateInfo* createinfo);
 
         [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
@@ -1229,6 +1401,9 @@ namespace SDL
         public static extern SDL_GPURenderPass* SDL_BeginGPURenderPass(SDL_GPUCommandBuffer* command_buffer, [NativeTypeName("const SDL_GPUColorTargetInfo *")] SDL_GPUColorTargetInfo* color_target_infos, [NativeTypeName("Uint32")] uint num_color_targets, [NativeTypeName("const SDL_GPUDepthStencilTargetInfo *")] SDL_GPUDepthStencilTargetInfo* depth_stencil_target_info);
 
         [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        public static extern SDL_GPURenderPass* SDL_BeginGPURenderPass2(SDL_GPUCommandBuffer* command_buffer, [NativeTypeName("const SDL_GPURenderPassInfo *")] SDL_GPURenderPassInfo* render_pass_info);
+
+        [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         public static extern void SDL_BindGPUGraphicsPipeline(SDL_GPURenderPass* render_pass, SDL_GPUGraphicsPipeline* graphics_pipeline);
 
         [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
@@ -1280,10 +1455,19 @@ namespace SDL
         public static extern void SDL_DrawGPUIndexedPrimitivesIndirect(SDL_GPURenderPass* render_pass, SDL_GPUBuffer* buffer, [NativeTypeName("Uint32")] uint offset, [NativeTypeName("Uint32")] uint draw_count);
 
         [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        public static extern void SDL_BeginGPUOcclusionQuery(SDL_GPURenderPass* render_pass, SDL_GPUOcclusionQueryType type, [NativeTypeName("Uint32")] uint offset);
+
+        [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        public static extern void SDL_EndGPUOcclusionQuery(SDL_GPURenderPass* render_pass, [NativeTypeName("Uint32")] uint offset);
+
+        [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         public static extern void SDL_EndGPURenderPass(SDL_GPURenderPass* render_pass);
 
         [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         public static extern SDL_GPUComputePass* SDL_BeginGPUComputePass(SDL_GPUCommandBuffer* command_buffer, [NativeTypeName("const SDL_GPUStorageTextureReadWriteBinding *")] SDL_GPUStorageTextureReadWriteBinding* storage_texture_bindings, [NativeTypeName("Uint32")] uint num_storage_texture_bindings, [NativeTypeName("const SDL_GPUStorageBufferReadWriteBinding *")] SDL_GPUStorageBufferReadWriteBinding* storage_buffer_bindings, [NativeTypeName("Uint32")] uint num_storage_buffer_bindings);
+
+        [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        public static extern SDL_GPUComputePass* SDL_BeginGPUComputePass2(SDL_GPUCommandBuffer* command_buffer, [NativeTypeName("const SDL_GPUComputePassInfo *")] SDL_GPUComputePassInfo* compute_pass_info);
 
         [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         public static extern void SDL_BindGPUComputePipeline(SDL_GPUComputePass* compute_pass, SDL_GPUComputePipeline* compute_pipeline);
@@ -1317,6 +1501,9 @@ namespace SDL
         public static extern SDL_GPUCopyPass* SDL_BeginGPUCopyPass(SDL_GPUCommandBuffer* command_buffer);
 
         [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        public static extern SDL_GPUCopyPass* SDL_BeginGPUCopyPass2(SDL_GPUCommandBuffer* command_buffer, [NativeTypeName("const SDL_GPUCopyPassInfo *")] SDL_GPUCopyPassInfo* copy_pass_info);
+
+        [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         public static extern void SDL_UploadToGPUTexture(SDL_GPUCopyPass* copy_pass, [NativeTypeName("const SDL_GPUTextureTransferInfo *")] SDL_GPUTextureTransferInfo* source, [NativeTypeName("const SDL_GPUTextureRegion *")] SDL_GPUTextureRegion* destination, [NativeTypeName("bool")] SDLBool cycle);
 
         [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
@@ -1326,7 +1513,13 @@ namespace SDL
         public static extern void SDL_CopyGPUTextureToTexture(SDL_GPUCopyPass* copy_pass, [NativeTypeName("const SDL_GPUTextureLocation *")] SDL_GPUTextureLocation* source, [NativeTypeName("const SDL_GPUTextureLocation *")] SDL_GPUTextureLocation* destination, [NativeTypeName("Uint32")] uint w, [NativeTypeName("Uint32")] uint h, [NativeTypeName("Uint32")] uint d, [NativeTypeName("bool")] SDLBool cycle);
 
         [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        public static extern void SDL_CopyGPUTextureToBuffer(SDL_GPUCopyPass* copy_pass, [NativeTypeName("const SDL_GPUTextureRegion *")] SDL_GPUTextureRegion* source, [NativeTypeName("const SDL_GPUTextureCopyInfo *")] SDL_GPUTextureCopyInfo* destination, [NativeTypeName("bool")] SDLBool cycle);
+
+        [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         public static extern void SDL_CopyGPUBufferToBuffer(SDL_GPUCopyPass* copy_pass, [NativeTypeName("const SDL_GPUBufferLocation *")] SDL_GPUBufferLocation* source, [NativeTypeName("const SDL_GPUBufferLocation *")] SDL_GPUBufferLocation* destination, [NativeTypeName("Uint32")] uint size, [NativeTypeName("bool")] SDLBool cycle);
+
+        [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        public static extern void SDL_CopyGPUBufferToTexture(SDL_GPUCopyPass* copy_pass, [NativeTypeName("const SDL_GPUTextureCopyInfo *")] SDL_GPUTextureCopyInfo* source, [NativeTypeName("const SDL_GPUTextureRegion *")] SDL_GPUTextureRegion* destination, [NativeTypeName("bool")] SDLBool cycle);
 
         [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         public static extern void SDL_DownloadFromGPUTexture(SDL_GPUCopyPass* copy_pass, [NativeTypeName("const SDL_GPUTextureRegion *")] SDL_GPUTextureRegion* source, [NativeTypeName("const SDL_GPUTextureTransferInfo *")] SDL_GPUTextureTransferInfo* destination);
@@ -1408,6 +1601,9 @@ namespace SDL
         public static extern void SDL_ReleaseGPUFence(SDL_GPUDevice* device, SDL_GPUFence* fence);
 
         [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        public static extern float SDL_GetGPUTimestampFrequency(SDL_GPUDevice* device);
+
+        [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         [return: NativeTypeName("Uint32")]
         public static extern uint SDL_GPUTextureFormatTexelBlockSize(SDL_GPUTextureFormat format);
 
@@ -1450,6 +1646,12 @@ namespace SDL
         [NativeTypeName("#define SDL_GPU_TEXTUREUSAGE_COMPUTE_STORAGE_SIMULTANEOUS_READ_WRITE (1u << 6)")]
         public const uint SDL_GPU_TEXTUREUSAGE_COMPUTE_STORAGE_SIMULTANEOUS_READ_WRITE = (1U << 6);
 
+        [NativeTypeName("#define SDL_GPU_TEXTUREUSAGE_GRAPHICS_STORAGE_WRITE (1u << 7)")]
+        public const uint SDL_GPU_TEXTUREUSAGE_GRAPHICS_STORAGE_WRITE = (1U << 7);
+
+        [NativeTypeName("#define SDL_GPU_TEXTUREUSAGE_GRAPHICS_STORAGE_SIMULTANEOUS_READ_WRITE (1u << 8)")]
+        public const uint SDL_GPU_TEXTUREUSAGE_GRAPHICS_STORAGE_SIMULTANEOUS_READ_WRITE = (1U << 8);
+
         [NativeTypeName("#define SDL_GPU_BUFFERUSAGE_VERTEX (1u << 0)")]
         public const uint SDL_GPU_BUFFERUSAGE_VERTEX = (1U << 0);
 
@@ -1467,6 +1669,12 @@ namespace SDL
 
         [NativeTypeName("#define SDL_GPU_BUFFERUSAGE_COMPUTE_STORAGE_WRITE (1u << 5)")]
         public const uint SDL_GPU_BUFFERUSAGE_COMPUTE_STORAGE_WRITE = (1U << 5);
+
+        [NativeTypeName("#define SDL_GPU_BUFFERUSAGE_GRAPHICS_STORAGE_WRITE (1u << 6)")]
+        public const uint SDL_GPU_BUFFERUSAGE_GRAPHICS_STORAGE_WRITE = (1U << 6);
+
+        [NativeTypeName("#define SDL_GPU_BUFFERUSAGE_QUERY (1u << 7)")]
+        public const uint SDL_GPU_BUFFERUSAGE_QUERY = (1U << 7);
 
         [NativeTypeName("#define SDL_GPU_SHADERFORMAT_INVALID 0")]
         public const int SDL_GPU_SHADERFORMAT_INVALID = 0;
@@ -1488,6 +1696,9 @@ namespace SDL
 
         [NativeTypeName("#define SDL_GPU_SHADERFORMAT_METALLIB (1u << 5)")]
         public const uint SDL_GPU_SHADERFORMAT_METALLIB = (1U << 5);
+
+        [NativeTypeName("#define SDL_GPU_SHADERFORMAT_WGSL (1u << 6)")]
+        public const uint SDL_GPU_SHADERFORMAT_WGSL = (1U << 6);
 
         [NativeTypeName("#define SDL_GPU_COLORCOMPONENT_R (1u << 0)")]
         public const uint SDL_GPU_COLORCOMPONENT_R = (1U << 0);
@@ -1525,6 +1736,9 @@ namespace SDL
         [NativeTypeName("#define SDL_PROP_GPU_DEVICE_CREATE_FEATURE_ANISOTROPY_BOOLEAN \"SDL.gpu.device.create.feature.anisotropy\"")]
         public static ReadOnlySpan<byte> SDL_PROP_GPU_DEVICE_CREATE_FEATURE_ANISOTROPY_BOOLEAN => "SDL.gpu.device.create.feature.anisotropy"u8;
 
+        [NativeTypeName("#define SDL_PROP_GPU_DEVICE_CREATE_FEATURE_VERTEX_STAGE_STORAGE_WRITE_BOOLEAN \"SDL.gpu.device.create.feature.vertex_stage_storage_write\"")]
+        public static ReadOnlySpan<byte> SDL_PROP_GPU_DEVICE_CREATE_FEATURE_VERTEX_STAGE_STORAGE_WRITE_BOOLEAN => "SDL.gpu.device.create.feature.vertex_stage_storage_write"u8;
+
         [NativeTypeName("#define SDL_PROP_GPU_DEVICE_CREATE_SHADERS_PRIVATE_BOOLEAN \"SDL.gpu.device.create.shaders.private\"")]
         public static ReadOnlySpan<byte> SDL_PROP_GPU_DEVICE_CREATE_SHADERS_PRIVATE_BOOLEAN => "SDL.gpu.device.create.shaders.private"u8;
 
@@ -1542,6 +1756,9 @@ namespace SDL
 
         [NativeTypeName("#define SDL_PROP_GPU_DEVICE_CREATE_SHADERS_METALLIB_BOOLEAN \"SDL.gpu.device.create.shaders.metallib\"")]
         public static ReadOnlySpan<byte> SDL_PROP_GPU_DEVICE_CREATE_SHADERS_METALLIB_BOOLEAN => "SDL.gpu.device.create.shaders.metallib"u8;
+
+        [NativeTypeName("#define SDL_PROP_GPU_DEVICE_CREATE_SHADERS_WGSL_BOOLEAN \"SDL.gpu.device.create.shaders.wgsl\"")]
+        public static ReadOnlySpan<byte> SDL_PROP_GPU_DEVICE_CREATE_SHADERS_WGSL_BOOLEAN => "SDL.gpu.device.create.shaders.wgsl"u8;
 
         [NativeTypeName("#define SDL_PROP_GPU_DEVICE_CREATE_D3D12_ALLOW_FEWER_RESOURCE_SLOTS_BOOLEAN \"SDL.gpu.device.create.d3d12.allowtier1resourcebinding\"")]
         public static ReadOnlySpan<byte> SDL_PROP_GPU_DEVICE_CREATE_D3D12_ALLOW_FEWER_RESOURCE_SLOTS_BOOLEAN => "SDL.gpu.device.create.d3d12.allowtier1resourcebinding"u8;

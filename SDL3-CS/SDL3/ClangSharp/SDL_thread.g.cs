@@ -60,6 +60,10 @@ namespace SDL
         [return: NativeTypeName("const char *")]
         public static extern byte* Unsafe_SDL_GetThreadName(SDL_Thread* thread);
 
+        [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, EntryPoint = "SDL_GetCurrentThreadName", ExactSpelling = true)]
+        [return: NativeTypeName("const char *")]
+        public static extern byte* Unsafe_SDL_GetCurrentThreadName();
+
         [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         public static extern SDL_ThreadID SDL_GetCurrentThreadID();
 

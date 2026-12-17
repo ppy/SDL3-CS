@@ -287,6 +287,9 @@ namespace SDL
         [NativeTypeName("#define SDL_AUDIO_DEVICE_DEFAULT_RECORDING ((SDL_AudioDeviceID) 0xFFFFFFFEu)")]
         public const SDL_AudioDeviceID SDL_AUDIO_DEVICE_DEFAULT_RECORDING = ((SDL_AudioDeviceID)(0xFFFFFFFEU));
 
+        [NativeTypeName("#define SDL_PROP_AUDIO_DEVICE_CONTAINER_ID_STRING \"SDL.audio.device.container_id\"")]
+        public static ReadOnlySpan<byte> SDL_PROP_AUDIO_DEVICE_CONTAINER_ID_STRING => "SDL.audio.device.container_id"u8;
+
         [NativeTypeName("#define SDL_PROP_AUDIO_DEVICE_UNIQUE_ID_STRING \"SDL.audio.device.unique_id\"")]
         public static ReadOnlySpan<byte> SDL_PROP_AUDIO_DEVICE_UNIQUE_ID_STRING => "SDL.audio.device.unique_id"u8;
 

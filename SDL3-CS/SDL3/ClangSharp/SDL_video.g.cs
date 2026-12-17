@@ -433,6 +433,10 @@ namespace SDL
 
         [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         [return: NativeTypeName("bool")]
+        public static extern SDLBool SDL_SetWindowMousePassthrough(SDL_Window* window, [NativeTypeName("bool")] SDLBool passthrough);
+
+        [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        [return: NativeTypeName("bool")]
         public static extern SDLBool SDL_SetWindowParent(SDL_Window* window, SDL_Window* parent);
 
         [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
@@ -636,6 +640,9 @@ namespace SDL
         [NativeTypeName("#define SDL_WINDOW_FILL_DOCUMENT SDL_UINT64_C(0x0000000000200000)")]
         public const ulong SDL_WINDOW_FILL_DOCUMENT = 0x0000000000200000UL;
 
+        [NativeTypeName("#define SDL_WINDOW_MOUSE_PASSTHROUGH SDL_UINT64_C(0x0000000000400000)")]
+        public const ulong SDL_WINDOW_MOUSE_PASSTHROUGH = 0x0000000000400000UL;
+
         [NativeTypeName("#define SDL_WINDOW_VULKAN SDL_UINT64_C(0x0000000010000000)")]
         public const ulong SDL_WINDOW_VULKAN = 0x0000000010000000UL;
 
@@ -752,6 +759,9 @@ namespace SDL
 
         [NativeTypeName("#define SDL_PROP_WINDOW_CREATE_MOUSE_GRABBED_BOOLEAN \"SDL.window.create.mouse_grabbed\"")]
         public static ReadOnlySpan<byte> SDL_PROP_WINDOW_CREATE_MOUSE_GRABBED_BOOLEAN => "SDL.window.create.mouse_grabbed"u8;
+
+        [NativeTypeName("#define SDL_PROP_WINDOW_CREATE_MOUSE_PASSTHROUGH_BOOLEAN \"SDL.window.create.mouse_passthrough\"")]
+        public static ReadOnlySpan<byte> SDL_PROP_WINDOW_CREATE_MOUSE_PASSTHROUGH_BOOLEAN => "SDL.window.create.mouse_passthrough"u8;
 
         [NativeTypeName("#define SDL_PROP_WINDOW_CREATE_OPENGL_BOOLEAN \"SDL.window.create.opengl\"")]
         public static ReadOnlySpan<byte> SDL_PROP_WINDOW_CREATE_OPENGL_BOOLEAN => "SDL.window.create.opengl"u8;

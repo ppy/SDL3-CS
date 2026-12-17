@@ -47,6 +47,11 @@ namespace SDL
         SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_PAIR,
         SDL_GAMEPAD_TYPE_GAMECUBE,
         SDL_GAMEPAD_TYPE_STEAM,
+        SDL_GAMEPAD_TYPE_NES,
+        SDL_GAMEPAD_TYPE_SNES,
+        SDL_GAMEPAD_TYPE_N64,
+        SDL_GAMEPAD_TYPE_WII,
+        SDL_GAMEPAD_TYPE_SEGA_GENESIS,
         SDL_GAMEPAD_TYPE_COUNT,
     }
 
@@ -129,12 +134,12 @@ namespace SDL
     {
         public SDL_GamepadBindingType input_type;
 
-        [NativeTypeName("__AnonymousRecord_SDL_gamepad_L289_C5")]
+        [NativeTypeName("__AnonymousRecord_SDL_gamepad_L314_C5")]
         public _input_e__Union input;
 
         public SDL_GamepadBindingType output_type;
 
-        [NativeTypeName("__AnonymousRecord_SDL_gamepad_L309_C5")]
+        [NativeTypeName("__AnonymousRecord_SDL_gamepad_L334_C5")]
         public _output_e__Union output;
 
         [StructLayout(LayoutKind.Explicit)]
@@ -144,11 +149,11 @@ namespace SDL
             public int button;
 
             [FieldOffset(0)]
-            [NativeTypeName("__AnonymousRecord_SDL_gamepad_L293_C9")]
+            [NativeTypeName("__AnonymousRecord_SDL_gamepad_L318_C9")]
             public _axis_e__Struct axis;
 
             [FieldOffset(0)]
-            [NativeTypeName("__AnonymousRecord_SDL_gamepad_L300_C9")]
+            [NativeTypeName("__AnonymousRecord_SDL_gamepad_L325_C9")]
             public _hat_e__Struct hat;
 
             public partial struct _axis_e__Struct
@@ -175,7 +180,7 @@ namespace SDL
             public SDL_GamepadButton button;
 
             [FieldOffset(0)]
-            [NativeTypeName("__AnonymousRecord_SDL_gamepad_L313_C9")]
+            [NativeTypeName("__AnonymousRecord_SDL_gamepad_L338_C9")]
             public _axis_e__Struct axis;
 
             public partial struct _axis_e__Struct
@@ -460,6 +465,9 @@ namespace SDL
         [return: NativeTypeName("const char *")]
         public static extern byte* Unsafe_SDL_GetGamepadAppleSFSymbolsNameForAxis(SDL_Gamepad* gamepad, SDL_GamepadAxis axis);
 
+        [NativeTypeName("#define SDL_PROP_GAMEPAD_CONTAINER_ID_STRING SDL_PROP_JOYSTICK_CONTAINER_ID_STRING")]
+        public static ReadOnlySpan<byte> SDL_PROP_GAMEPAD_CONTAINER_ID_STRING => "SDL.joystick.container_id"u8;
+
         [NativeTypeName("#define SDL_PROP_GAMEPAD_CAP_MONO_LED_BOOLEAN SDL_PROP_JOYSTICK_CAP_MONO_LED_BOOLEAN")]
         public static ReadOnlySpan<byte> SDL_PROP_GAMEPAD_CAP_MONO_LED_BOOLEAN => "SDL.joystick.cap.mono_led"u8;
 
@@ -474,5 +482,8 @@ namespace SDL
 
         [NativeTypeName("#define SDL_PROP_GAMEPAD_CAP_TRIGGER_RUMBLE_BOOLEAN SDL_PROP_JOYSTICK_CAP_TRIGGER_RUMBLE_BOOLEAN")]
         public static ReadOnlySpan<byte> SDL_PROP_GAMEPAD_CAP_TRIGGER_RUMBLE_BOOLEAN => "SDL.joystick.cap.trigger_rumble"u8;
+
+        [NativeTypeName("#define SDL_PROP_GAMEPAD_SYSTEM_GUIDE_BUTTON_BOOLEAN SDL_PROP_JOYSTICK_SYSTEM_GUIDE_BUTTON_BOOLEAN")]
+        public static ReadOnlySpan<byte> SDL_PROP_GAMEPAD_SYSTEM_GUIDE_BUTTON_BOOLEAN => "SDL.joystick.system_guide_button"u8;
     }
 }

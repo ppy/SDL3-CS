@@ -403,6 +403,9 @@ namespace SDL
         [NativeTypeName("#define SDL_JOYSTICK_AXIS_MIN -32768")]
         public const int SDL_JOYSTICK_AXIS_MIN = -32768;
 
+        [NativeTypeName("#define SDL_PROP_JOYSTICK_CONTAINER_ID_STRING \"SDL.joystick.container_id\"")]
+        public static ReadOnlySpan<byte> SDL_PROP_JOYSTICK_CONTAINER_ID_STRING => "SDL.joystick.container_id"u8;
+
         [NativeTypeName("#define SDL_PROP_JOYSTICK_CAP_MONO_LED_BOOLEAN \"SDL.joystick.cap.mono_led\"")]
         public static ReadOnlySpan<byte> SDL_PROP_JOYSTICK_CAP_MONO_LED_BOOLEAN => "SDL.joystick.cap.mono_led"u8;
 
@@ -417,6 +420,9 @@ namespace SDL
 
         [NativeTypeName("#define SDL_PROP_JOYSTICK_CAP_TRIGGER_RUMBLE_BOOLEAN \"SDL.joystick.cap.trigger_rumble\"")]
         public static ReadOnlySpan<byte> SDL_PROP_JOYSTICK_CAP_TRIGGER_RUMBLE_BOOLEAN => "SDL.joystick.cap.trigger_rumble"u8;
+
+        [NativeTypeName("#define SDL_PROP_JOYSTICK_SYSTEM_GUIDE_BUTTON_BOOLEAN \"SDL.joystick.system_guide_button\"")]
+        public static ReadOnlySpan<byte> SDL_PROP_JOYSTICK_SYSTEM_GUIDE_BUTTON_BOOLEAN => "SDL.joystick.system_guide_button"u8;
 
         [NativeTypeName("#define SDL_HAT_CENTERED 0x00u")]
         public const uint SDL_HAT_CENTERED = 0x00U;

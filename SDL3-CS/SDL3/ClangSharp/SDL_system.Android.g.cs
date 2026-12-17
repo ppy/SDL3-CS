@@ -56,6 +56,11 @@ namespace SDL
         public static extern SDLBool SDL_IsDeXMode();
 
         [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        [return: NativeTypeName("bool")]
+        [SupportedOSPlatform("Android")]
+        public static extern SDLBool SDL_IsGooglePlayOnPC();
+
+        [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         [SupportedOSPlatform("Android")]
         public static extern void SDL_SendAndroidBackButton();
 

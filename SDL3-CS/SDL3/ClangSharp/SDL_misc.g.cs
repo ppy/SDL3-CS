@@ -32,5 +32,9 @@ namespace SDL
         [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         [return: NativeTypeName("bool")]
         public static extern SDLBool SDL_OpenURL([NativeTypeName("const char *")] byte* url);
+
+        [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, EntryPoint = "SDL_EncodeURL", ExactSpelling = true)]
+        [return: NativeTypeName("char *")]
+        public static extern byte* Unsafe_SDL_EncodeURL([NativeTypeName("const char *")] byte* str, [NativeTypeName("const char *")] byte* no_encode_chars);
     }
 }
