@@ -6,7 +6,7 @@ on:
 env:
   BUILD_TYPE: Release
   NDK_VER: 28.2.13676358
-  PLATFORM_VER: 35
+  PLATFORM_VER: 36
 
 jobs:
   build:
