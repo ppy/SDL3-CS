@@ -52,6 +52,12 @@ jobs:
           sdkmanager --install "platforms;android-$PLATFORM_VER"
           sdkmanager --install "ndk;$NDK_VER"
 
+      - name: Set up QEMU
+        if: contains(matrix.platform.name, 'arm')
+        uses: docker/setup-qemu-action@v4
+        with:
+          platforms: arm
+
       - name: Build (Linux ARM)
         if: contains(matrix.platform.container, 'arm')
         uses: addnab/docker-run-action@v3
