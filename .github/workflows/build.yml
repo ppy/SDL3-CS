@@ -53,7 +53,7 @@ jobs:
           sdkmanager --install "ndk;$NDK_VER"
 
       - name: Set up QEMU
-        if: contains(matrix.platform.name, 'arm')
+        if: matrix.platform.name == 'linux-arm'
         uses: docker/setup-qemu-action@v4
         with:
           platforms: arm
