@@ -795,8 +795,7 @@ namespace SDL
         [NativeTypeName("Uint64")]
         public ulong timestamp;
 
-        [NativeTypeName("SDL_NotificationID")]
-        public uint which;
+        public SDL_NotificationID which;
 
         [NativeTypeName("const char *")]
         public byte* action_id;

@@ -149,6 +149,7 @@ headers = [
     add("SDL3/SDL_misc.h"),
     add("SDL3/SDL_mouse.h"),
     add("SDL3/SDL_mutex.h"),
+    add("SDL3/SDL_notification.h"),
     add("SDL3/SDL_pen.h"),
     add("SDL3/SDL_pixels.h"),
     add("SDL3/SDL_platform.h"),
