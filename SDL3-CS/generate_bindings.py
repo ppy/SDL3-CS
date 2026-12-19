@@ -258,12 +258,16 @@ def typedef(t):
 
 base_command = [
     "dotnet", "tool", "run", "ClangSharpPInvokeGenerator",
-    "--headerFile", csproj_root / "SDL-license-header.txt",
+    "--header-file", csproj_root / "SDL-license-header.txt",
+
+    "--no-resource-directory-detection",
 
     "--config",
-    "latest-codegen",
-    "windows-types",
-    "generate-macro-bindings",
+    "codegen=latest",
+    "types=windows",
+
+    "--generate",
+    "macro-bindings",
 
     "--file-directory", repository_root,
     "--include-directory", repository_root / SDL_lib_include_root["SDL3"],
@@ -285,7 +289,7 @@ base_command = [
     "--with-type",
     "*=int",  # all enum types should be ints by default
 
-    "--nativeTypeNamesToStrip",
+    "--native-type-names-to-strip",
     "unsigned int",
 
     "--define-macro",
@@ -311,8 +315,8 @@ def run_clangsharp(command, header: Header):
     cmd = command + [
         "--file", header.input_file(),
         "--output", header.output_file(),
-        "--libraryPath", header.base,
-        "--methodClassName", header.base,
+        "--library-path", header.base,
+        "--method-class-name", header.base,
     ]
 
     for rsp in header.rsp_files():
