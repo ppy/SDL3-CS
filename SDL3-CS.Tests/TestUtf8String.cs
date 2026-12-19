@@ -65,7 +65,10 @@ namespace SDL.Tests
 
         private static unsafe void checkNull(Utf8String s)
         {
+#pragma warning disable CA2265
+            // we actually want to check for null, as it's more expressive than the .IsEmpty suggestion
             Assert.That(s.Raw == null, "s.Raw == null");
+#pragma warning restore CA2265
             Assert.That(s.Raw.Length, Is.EqualTo(0));
 
             fixed (byte* ptr = s)
