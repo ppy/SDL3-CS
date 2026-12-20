@@ -119,8 +119,8 @@ def add(s: str):
 
 
 headers = [
-    add("SDL3/SDL_atomic.h"),
     add("SDL3/SDL_asyncio.h"),
+    add("SDL3/SDL_atomic.h"),
     add("SDL3/SDL_audio.h"),
     add("SDL3/SDL_blendmode.h"),
     add("SDL3/SDL_camera.h"),
@@ -149,6 +149,7 @@ headers = [
     add("SDL3/SDL_misc.h"),
     add("SDL3/SDL_mouse.h"),
     add("SDL3/SDL_mutex.h"),
+    add("SDL3/SDL_notification.h"),
     add("SDL3/SDL_pen.h"),
     add("SDL3/SDL_pixels.h"),
     add("SDL3/SDL_platform.h"),
@@ -166,11 +167,12 @@ headers = [
     add("SDL3/SDL_thread.h"),
     add("SDL3/SDL_time.h"),
     add("SDL3/SDL_timer.h"),
-    add("SDL3/SDL_tray.h"),
     add("SDL3/SDL_touch.h"),
+    add("SDL3/SDL_tray.h"),
     add("SDL3/SDL_version.h"),
     add("SDL3/SDL_video.h"),
     add("SDL3/SDL_vulkan.h"),
+    add("SDL3/SDL_wgpu.h"),
     add("SDL3_image/SDL_image.h"),
     add("SDL3_ttf/SDL_ttf.h"),
     add("SDL3_ttf/SDL_textengine.h"),
@@ -258,12 +260,16 @@ def typedef(t):
 
 base_command = [
     "dotnet", "tool", "run", "ClangSharpPInvokeGenerator",
-    "--headerFile", csproj_root / "SDL-license-header.txt",
+    "--header-file", csproj_root / "SDL-license-header.txt",
+
+    "--no-resource-directory-detection",
 
     "--config",
-    "latest-codegen",
-    "windows-types",
-    "generate-macro-bindings",
+    "codegen=latest",
+    "types=windows",
+
+    "--generate",
+    "macro-bindings",
 
     "--file-directory", repository_root,
     "--include-directory", repository_root / SDL_lib_include_root["SDL3"],
@@ -285,7 +291,7 @@ base_command = [
     "--with-type",
     "*=int",  # all enum types should be ints by default
 
-    "--nativeTypeNamesToStrip",
+    "--native-type-names-to-strip",
     "unsigned int",
 
     "--define-macro",
@@ -311,8 +317,8 @@ def run_clangsharp(command, header: Header):
     cmd = command + [
         "--file", header.input_file(),
         "--output", header.output_file(),
-        "--libraryPath", header.base,
-        "--methodClassName", header.base,
+        "--library-path", header.base,
+        "--method-class-name", header.base,
     ]
 
     for rsp in header.rsp_files():

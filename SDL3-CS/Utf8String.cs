@@ -38,7 +38,10 @@ namespace SDL
 
         public static implicit operator Utf8String(ReadOnlySpan<byte> raw)
         {
+#pragma warning disable CA2265
+            // we actually want to check for null, as it's more expressive than the .IsEmpty suggestion
             if (raw == null)
+#pragma warning restore CA2265
                 return new Utf8String(null);
 
             if (raw.Length == 0)

@@ -2,8 +2,8 @@
 
   <PropertyGroup>
     <RootNamespace>SDL</RootNamespace>
-    <TargetFrameworks Condition=" '$(CI_DONT_TARGET_ANDROID)' != '1' ">net8.0;net8.0-android</TargetFrameworks>
-    <TargetFramework Condition=" '$(CI_DONT_TARGET_ANDROID)' == '1' ">net8.0</TargetFramework>
+    <TargetFrameworks Condition=" '$(CI_DONT_TARGET_ANDROID)' != '1' ">net10.0;net10.0-android</TargetFrameworks>
+    <TargetFramework Condition=" '$(CI_DONT_TARGET_ANDROID)' == '1' ">net10.0</TargetFramework>
     <SupportedOSPlatformVersion>21</SupportedOSPlatformVersion>
     <Nullable>enable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -34,11 +34,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="libclang" Version="17.0.4">
+    <PackageReference Include="libclang" Version="23.1.5">
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
 
-    <PackageReference Include="libClangSharp" Version="17.0.4">
+    <PackageReference Include="libClangSharp" Version="23.1.5">
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
   </ItemGroup>
