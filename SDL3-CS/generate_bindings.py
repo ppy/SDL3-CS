@@ -172,6 +172,7 @@ headers = [
     add("SDL3/SDL_version.h"),
     add("SDL3/SDL_video.h"),
     add("SDL3/SDL_vulkan.h"),
+    add("SDL3/SDL_wgpu.h"),
     add("SDL3_image/SDL_image.h"),
     add("SDL3_ttf/SDL_ttf.h"),
     add("SDL3_ttf/SDL_textengine.h"),
